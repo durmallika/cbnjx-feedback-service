@@ -25,7 +25,8 @@ Extends `FeedbackEntry` and adds:
 - `recentFeedback: List<EnhancedFeedback>` (latest five by descending numeric ID)
 
 ## Current storage
-There is no database or repository layer in the uploaded source. Raw feedback is read from the local file `sentiment_feedback_output.txt`. Enhanced results are held in a Java `List` field in the singleton `FeedbackService` bean.
+There is no database or repository layer in the uploaded source. Raw feedback is read from the local file `sentiment_feedback_output.txt`. 
+Enhanced results are held in a Java `List` field in the singleton `FeedbackService` bean.
 
 The cache is lost when the application restarts. It is not shared across multiple application instances.
 

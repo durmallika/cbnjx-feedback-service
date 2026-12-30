@@ -34,13 +34,16 @@ sequenceDiagram
 ```
 
 ## JSON request
-`GET /getfeedback` calls `FeedbackService.getEnhancedFeedback()` and returns the enhanced feedback list as JSON. If an `IOException` occurs, the controller returns HTTP 500 with an empty body.
+`GET /getfeedback` calls `FeedbackService.getEnhancedFeedback()` and returns the enhanced feedback list as JSON. 
+If an `IOException` occurs, the controller returns HTTP 500 with an empty body.
 
 ## Error behavior in current code
 - Dashboard catches file `IOException`, adds an error message to the model, and renders `error.html`.
 - JSON endpoint catches file `IOException` and returns `500 Internal Server Error`.
 - `enhanceFeedback()` catches broad exceptions from Gemini processing and returns an entry marked `Error in processing` with an error message in the insight.
-- Gemini service itself catches broad exceptions and returns a string beginning with `Error:`; the caller then attempts to parse it as generated JSON and falls back to default category/insight values.
+- Gemini service itself catches broad exceptions and returns a string beginning with `Error:`;
+- the caller then attempts to parse it as generated JSON and falls back to default category/insight values.
 
 ## Performance implication
-The first dashboard/JSON request may be slow because every feedback item triggers an external AI request synchronously. Later requests are faster while the in-memory cache remains populated.
+The first dashboard/JSON request may be slow because every feedback item triggers an external AI request synchronously.
+Later requests are faster while the in-memory cache remains populated.
