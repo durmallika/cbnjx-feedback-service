@@ -8,7 +8,8 @@
 4. Reads the first candidate's first text part and returns it.
 5. Catches exceptions and returns an error string.
 
-`FeedbackService.enhanceFeedback()` builds a prompt asking Gemini to choose one of the configured feedback categories and provide an actionable insight. It then uses regular expressions to extract `category` and `actionableInsight` from the response text.
+`FeedbackService.enhanceFeedback()` builds a prompt asking Gemini to choose one of the configured feedback categories and provide an actionable insight. 
+It then uses regular expressions to extract `category` and `actionableInsight` from the response text.
 
 ## Current category choices in prompt
 - Product Quality
@@ -21,7 +22,8 @@
 - Other
 
 ## Configuration
-The API key is injected from `gemini.api-key` in `application.properties`. The checked-in file contains a placeholder value. Configure a real key outside source control.
+The API key is injected from `gemini.api-key` in `application.properties`. The checked-in file contains a placeholder value. 
+Configure a real key outside source control.
 
 ## Risks and recommended improvements
 - Do not commit a real API key. Prefer environment-based configuration such as `${GEMINI_API_KEY}`.

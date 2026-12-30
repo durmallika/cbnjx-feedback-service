@@ -1,6 +1,6 @@
 # Customer Feedback Service — System Design
 
-This documentation is based on the uploaded `cbnjx-feedback-service` source archive.
+This documentation is based on the project `cbnjx-feedback-service` source archive.
 
 ## Documents
 1. [System overview](01-system-overview.md)
@@ -13,9 +13,13 @@ This documentation is based on the uploaded `cbnjx-feedback-service` source arch
 8. [Proposed improvements and ADRs](08-proposed-improvements.md)
 
 ## Scope and accuracy
-The current application is a Java 21 / Spring Boot 3.2.3 MVC web application. It reads pre-generated sentiment feedback from a local text file, calls Google's Gemini API to generate a category and actionable insight for each entry, caches enhanced entries in process memory, and renders a Thymeleaf dashboard. It also exposes a JSON endpoint.
+The current application is a Java 21 / Spring Boot 3.2.3 MVC web application. 
+It reads pre-generated sentiment feedback from a local text file, calls Google's Gemini API to generate a category 
+and actionable insight for each entry, caches enhanced entries in process memory, and renders a Thymeleaf dashboard. 
+It also exposes a JSON endpoint.
 
-The project does **not** currently include a database, message broker, authentication/authorization, feedback write endpoint, or persistent cache. Proposed future architecture is clearly marked as proposed and should not be described as implemented.
+The project does **not** currently include a database, message broker, authentication/authorization, feedback write endpoint, or persistent cache. 
+Proposed future architecture is clearly marked as proposed and should not be described as implemented.
 
 ## Quick start
 - Application entry point: `FeedbackServiceApplication`
@@ -25,4 +29,5 @@ The project does **not** currently include a database, message broker, authentic
 - Input file configured in code: `sentiment_feedback_output.txt` in the process working directory
 - Gemini key property: `gemini.api-key` in `application.properties`
 
-**Credential warning:** Do not commit a real Gemini API key. Use an environment variable or secret manager for local/deployed configuration.
+**Credential warning:** Do not commit a real Gemini API key. 
+Use an environment variable or secret manager for local/deployed configuration.
